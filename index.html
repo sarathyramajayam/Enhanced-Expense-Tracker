@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Simple Expense Tracker</h1>
+            <p>Track your daily expenses and stay on budget</p>
+        </header>
+
+        <main>
+            <section class="expense-form-section">
+                <h2>Add New Expense</h2>
+                <form id="expense-form" class="expense-form">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input 
+                            type="text" 
+                            id="description" 
+                            name="description" 
+                            placeholder="e.g., Lunch, Coffee, Gas"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount ($)</label>
+                        <input 
+                            type="number" 
+                            id="amount" 
+                            name="amount" 
+                            placeholder="0.00"
+                            step="0.01"
+                            min="0"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Add Expense</button>
+                </form>
+            </section>
+
+            <section class="expenses-section">
+                <h2>Your Expenses</h2>
+                <div class="table-container">
+                    <table id="expenses-table" class="expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-tbody">
+                            <!-- Expenses will be dynamically added here -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="no-expenses" class="no-expenses">
+                        <p>No expenses recorded yet. Add your first expense above!</p>
+                    </div>
+                </div>
+                
+                <div class="total-section">
+                    <h3>Total Expenses: <span id="total-amount">$0.00</span></h3>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
